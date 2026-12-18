@@ -1,0 +1,448 @@
+/* ==========================================================================
+   KleanSlate Services — Global & Landing Page Stylesheet
+   Brand tokens derived from logo.png with WCAG-compliant contrast.
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --ks-forest-900: #063816;      /* Primary navbar surface (deep logo green) */
+  --ks-forest-800: #0b4f21;      /* Hover / elevated surface */
+  --ks-emerald-600: #15803d;     /* Primary CTA button fill */
+  --ks-emerald-700: #166534;     /* Primary CTA hover */
+  --ks-lime-400: #78e024;        /* Accent border / badge highlight from logo */
+  --ks-lime-300: #a3f758;        /* High-contrast accent text on dark green */
+
+  /* Neutrals */
+  --ks-white: #ffffff;
+  --ks-off-white: #eef4f0;
+  --ks-surface-tint: rgba(255, 255, 255, 0.08);
+  --ks-border-subtle: rgba(255, 255, 255, 0.16);
+  --ks-focus-ring: #d9ff8c;
+
+  /* Typography & Layout */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --nav-max-width: 1240px;
+  --nav-height: 76px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --transition-fast: 180ms ease;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #f4f7f5;
+  color: var(--ks-forest-900);
+}
+
+/* Skip Link for Keyboard & Screen Reader Users */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ks-lime-400);
+  color: var(--ks-forest-900);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid var(--ks-forest-900);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Header & Sticky Navbar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--ks-forest-900);
+  border-bottom: 3px solid var(--ks-lime-400);
+  box-shadow: 0 6px 24px rgba(6, 56, 22, 0.18);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: var(--nav-max-width);
+  min-height: var(--nav-height);
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+/* Brand Identity */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ks-white);
+  flex-shrink: 0;
+}
+
+.brand__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: var(--ks-white);
+  border: 2px solid var(--ks-lime-400);
+  padding: 2px;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ks-white);
+}
+
+.brand__tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ks-lime-300);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Desktop Navigation Drawer */
+.nav-drawer {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* Touch target accessibility */
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--ks-white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: var(--ks-surface-tint);
+  color: var(--ks-lime-300);
+}
+
+.nav-link.is-active {
+  background-color: var(--ks-forest-800);
+  color: var(--ks-lime-300);
+  box-shadow: inset 0 -2px 0 var(--ks-lime-400);
+}
+
+/* Action Buttons */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0 28px;
+  font-size: 1rem;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--secondary {
+  color: var(--ks-white);
+  border: 1.5px solid var(--ks-lime-300);
+  background-color: rgba(6, 56, 22, 0.35);
+}
+
+.btn--secondary:hover {
+  background-color: var(--ks-surface-tint);
+}
+
+.btn--primary {
+  background-color: var(--ks-lime-400);
+  color: var(--ks-forest-900); /* High contrast dark text on lime */
+  border: 1.5px solid var(--ks-lime-400);
+}
+
+.btn--primary:hover {
+  background-color: var(--ks-lime-300);
+  border-color: var(--ks-lime-300);
+}
+
+/* Keyboard Focus Visibility */
+a:focus-visible,
+label:focus-visible {
+  outline: 3px solid var(--ks-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Mobile Toggle Controls */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ks-border-subtle);
+  background-color: var(--ks-surface-tint);
+  cursor: pointer;
+}
+
+.nav-burger__line {
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--ks-white);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* ==========================================================================
+   Hero Section (Centered with Darkened Background Image)
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav-height) - 3px);
+  padding: 88px 24px;
+  text-align: center;
+  color: var(--ks-white);
+  /* Replace 'images/hero-bg.jpg' with your local high-res facility/cleaning photo */
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(4, 34, 13, 0.78) 0%,
+      rgba(6, 56, 22, 0.84) 55%,
+      rgba(4, 30, 12, 0.90) 100%
+    ),
+    url("images/hero-bg.jpeg");
+  background-color: var(--ks-forest-900);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__content {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(163, 247, 88, 0.45);
+  background-color: rgba(6, 56, 22, 0.55);
+  color: var(--ks-lime-300);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0 0 20px;
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ks-white);
+}
+
+.hero__accent {
+  color: var(--ks-lime-400);
+}
+
+.hero__subtitle {
+  margin: 0 auto 36px;
+  max-width: 650px;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ks-off-white);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ks-off-white);
+}
+
+.hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__trust-item::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ks-lime-400);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  .nav-drawer {
+    display: none;
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px 24px 24px;
+    background-color: var(--ks-forest-900);
+    border-bottom: 3px solid var(--ks-lime-400);
+    box-shadow: 0 16px 32px rgba(6, 56, 22, 0.28);
+  }
+
+  .nav-toggle:checked ~ .nav-drawer {
+    display: flex;
+  }
+
+  .nav-toggle:checked + .nav-burger .nav-burger__line:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .nav-burger .nav-burger__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .nav-burger .nav-burger__line:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 64px 20px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .nav-link,
+  .btn,
+  .nav-burger__line {
+    transition: none;
+  }
+}
