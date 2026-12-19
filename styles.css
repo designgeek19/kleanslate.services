@@ -5,25 +5,29 @@
 
 :root {
   /* Brand Colors */
-  --ks-forest-900: #063816;      /* Primary navbar surface (deep logo green) */
-  --ks-forest-800: #0b4f21;      /* Hover / elevated surface */
-  --ks-emerald-600: #15803d;     /* Primary CTA button fill */
-  --ks-emerald-700: #166534;     /* Primary CTA hover */
+  --ks-forest-900: #063816;      /* Primary navbar & dark section surface */
+  --ks-forest-800: #0b4f21;      /* Hover / elevated dark surface */
+  --ks-emerald-600: #15803d;     /* Secondary brand green */
+  --ks-emerald-700: #166534;     /* Deep emerald accent */
   --ks-lime-400: #78e024;        /* Accent border / badge highlight from logo */
   --ks-lime-300: #a3f758;        /* High-contrast accent text on dark green */
 
   /* Neutrals */
   --ks-white: #ffffff;
   --ks-off-white: #eef4f0;
+  --ks-surface-light: #f4f7f5;
+  --ks-muted: #425449;
+  --ks-border-light: #d7e2db;
   --ks-surface-tint: rgba(255, 255, 255, 0.08);
   --ks-border-subtle: rgba(255, 255, 255, 0.16);
   --ks-focus-ring: #d9ff8c;
 
   /* Typography & Layout */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --nav-max-width: 1240px;
+  --nav-max-width: 1360px;
   --nav-height: 76px;
   --radius-sm: 8px;
+  --radius-md: 16px;
   --radius-pill: 999px;
   --transition-fast: 180ms ease;
 }
@@ -35,11 +39,22 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: #f4f7f5;
+  background-color: var(--ks-surface-light);
   color: var(--ks-forest-900);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--nav-max-width);
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 /* Skip Link for Keyboard & Screen Reader Users */
@@ -83,7 +98,7 @@ body {
   max-width: var(--nav-max-width);
   min-height: var(--nav-height);
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 10px 16px;
 }
 
 /* Brand Identity */
@@ -146,7 +161,7 @@ body {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px; /* Touch target accessibility */
+  min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   color: var(--ks-white);
@@ -211,7 +226,7 @@ body {
 
 .btn--primary {
   background-color: var(--ks-lime-400);
-  color: var(--ks-forest-900); /* High contrast dark text on lime */
+  color: var(--ks-forest-900);
   border: 1.5px solid var(--ks-lime-400);
 }
 
@@ -257,7 +272,7 @@ label:focus-visible {
 }
 
 /* ==========================================================================
-   Hero Section (Centered with Darkened Background Image)
+   Hero Section
    ========================================================================== */
 .hero {
   position: relative;
@@ -265,10 +280,9 @@ label:focus-visible {
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - var(--nav-height) - 3px);
-  padding: 88px 24px;
+  padding: 70px 24px;
   text-align: center;
   color: var(--ks-white);
-  /* Replace 'images/hero-bg.jpg' with your local high-res facility/cleaning photo */
   background-image:
     linear-gradient(
       180deg,
@@ -318,7 +332,7 @@ label:focus-visible {
 
 .hero__subtitle {
   margin: 0 auto 36px;
-  max-width: 650px;
+  max-width: 800px;
   font-size: clamp(1rem, 1.8vw, 1.2rem);
   line-height: 1.65;
   color: var(--ks-off-white);
@@ -360,6 +374,224 @@ label:focus-visible {
   border-radius: 50%;
   background-color: var(--ks-lime-400);
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Shared Section Layout
+   ========================================================================== */
+.section {
+  padding: 96px 0;
+  scroll-margin-top: calc(var(--nav-height) + 3px);
+}
+
+.section--light {
+  background-color: var(--ks-surface-light);
+}
+
+.section--forest {
+  background-color: var(--ks-forest-900);
+  color: var(--ks-white);
+}
+
+.section__header {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.section__eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ks-emerald-700);
+}
+
+.section--forest .section__eyebrow {
+  color: var(--ks-lime-300);
+}
+
+.section__title {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section__subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ks-muted);
+}
+
+.section--forest .section__subtitle {
+  color: var(--ks-off-white);
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ks-white);
+  border: 1px solid var(--ks-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(6, 56, 22, 0.06);
+}
+
+.service-card--span {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) 1.35fr;
+}
+
+.service-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--ks-forest-800);
+  overflow: hidden;
+}
+
+.service-card--span .service-card__media {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.service-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--ks-forest-900);
+  color: var(--ks-lime-300);
+  border: 1px solid rgba(163, 247, 88, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.service-card__body {
+  padding: 26px 28px 30px;
+}
+
+.service-card__title {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ks-forest-900);
+}
+
+.service-card__desc {
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ks-muted);
+}
+
+.service-card__list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: var(--ks-forest-900);
+}
+
+.service-card__list--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+/* ==========================================================================
+   Sectors Section
+   ========================================================================== */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sector-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ks-forest-800);
+  border: 1px solid rgba(163, 247, 88, 0.25);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sector-card__media {
+  aspect-ratio: 16 / 10;
+  background-color: var(--ks-forest-900);
+  overflow: hidden;
+}
+
+.sector-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sector-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.sector-card__title {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ks-white);
+}
+
+.sector-card__subsectors {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ks-lime-300);
+}
+
+.sector-card__value {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ks-off-white);
+}
+
+.sector-card__model {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(120, 224, 36, 0.14);
+  border: 1px solid rgba(163, 247, 88, 0.45);
+  color: var(--ks-lime-300);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -420,9 +652,22 @@ label:focus-visible {
   .nav-actions .btn {
     width: 100%;
   }
+
+  .services-grid,
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card--span {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
+  .section {
+    padding: 72px 0;
+  }
+
   .hero {
     padding: 64px 20px;
   }
@@ -435,10 +680,18 @@ label:focus-visible {
   .hero__actions .btn {
     width: 100%;
   }
+
+  .service-card__list--two-col {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .skip-link,
   .nav-link,
   .btn,
