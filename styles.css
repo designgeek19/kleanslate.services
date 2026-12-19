@@ -200,6 +200,8 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
+  border: 0;
+  cursor: pointer;
   white-space: nowrap;
   transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
@@ -237,7 +239,11 @@ body {
 
 /* Keyboard Focus Visibility */
 a:focus-visible,
-label:focus-visible {
+label:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--ks-focus-ring);
   outline-offset: 3px;
 }
@@ -382,6 +388,10 @@ label:focus-visible {
 .section {
   padding: 96px 0;
   scroll-margin-top: calc(var(--nav-height) + 3px);
+}
+
+#quote {
+  scroll-margin-top: calc(var(--nav-height) + 28px);
 }
 
 .section--light {
@@ -595,6 +605,253 @@ label:focus-visible {
 }
 
 /* ==========================================================================
+   Compliance Section
+   ========================================================================== */
+.compliance-top {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 1.15fr;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.compliance-visual {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ks-white);
+  border: 1px solid var(--ks-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(6, 56, 22, 0.06);
+}
+
+.compliance-visual__img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.compliance-visual__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 22px;
+  background-color: var(--ks-forest-900);
+  color: var(--ks-white);
+  font-size: 0.9rem;
+}
+
+.compliance-visual__caption strong {
+  color: var(--ks-lime-300);
+  font-size: 1rem;
+}
+
+.compliance-pillars {
+  display: grid;
+  gap: 20px;
+}
+
+.pillar-card {
+  padding: 24px 26px;
+  background-color: var(--ks-white);
+  border: 1px solid var(--ks-border-light);
+  border-left: 4px solid var(--ks-emerald-600);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 22px rgba(6, 56, 22, 0.05);
+}
+
+.pillar-card__title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ks-forest-900);
+}
+
+.pillar-card__list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ks-muted);
+}
+
+.pillar-card__list strong {
+  color: var(--ks-forest-900);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--ks-white);
+  border: 1px solid var(--ks-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(6, 56, 22, 0.06);
+}
+
+.compliance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  text-align: left;
+}
+
+.compliance-table th {
+  padding: 16px 20px;
+  background-color: var(--ks-forest-900);
+  color: var(--ks-lime-300);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.compliance-table td {
+  padding: 15px 20px;
+  border-top: 1px solid var(--ks-border-light);
+  font-size: 0.95rem;
+  color: var(--ks-forest-900);
+}
+
+.compliance-table tbody tr:hover {
+  background-color: #f9fbfa;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(21, 128, 61, 0.12);
+  color: var(--ks-emerald-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contact & Quote Section
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) 1.25fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-card,
+.contact-form {
+  padding: 28px;
+  background-color: var(--ks-forest-800);
+  border: 1px solid rgba(163, 247, 88, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.contact-card__title,
+.contact-form__title {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ks-white);
+}
+
+.contact-list {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.contact-list dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ks-lime-300);
+  margin-bottom: 4px;
+}
+
+.contact-list dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ks-off-white);
+}
+
+.contact-list a {
+  color: var(--ks-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-list a:hover {
+  color: var(--ks-lime-300);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ks-lime-300);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background-color: var(--ks-forest-900);
+  color: var(--ks-white);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(238, 244, 240, 0.62);
+}
+
+.form-submit {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: #04250e;
+  color: var(--ks-off-white);
+  border-top: 2px solid var(--ks-lime-400);
+  padding: 22px 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.site-footer__copy,
+.site-footer__meta {
+  margin: 0;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 960px) {
@@ -654,7 +911,9 @@ label:focus-visible {
   }
 
   .services-grid,
-  .sectors-grid {
+  .sectors-grid,
+  .compliance-top,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
@@ -681,8 +940,14 @@ label:focus-visible {
     width: 100%;
   }
 
-  .service-card__list--two-col {
+  .service-card__list--two-col,
+  .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .contact-card,
+  .contact-form {
+    padding: 20px;
   }
 }
 
